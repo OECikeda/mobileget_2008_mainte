@@ -9,22 +9,17 @@
       const path = window.location.pathname.replace(/\/$/, "");
       const searchAndHash = window.location.search + window.location.hash;
 
-      // ==========================================
-      // パターンA：（空き番：別途追加用）
-      // ==========================================
-      // ここに追加予定のルールを記述します
-
-
-      // ==========================================
-      // パターンB：/pages/top/<slug> → https://talk.cp-page.com/campain/pages/top/<slug>（17パターン）
-      // ==========================================
+      // パターンA・B共通のスラグ一覧（18パターン）
       const patternBSlugs = [
+        "ohshomeiji",
         "mfncp",
         "meiji-kb03",
         "mjtk26top",
+        "mjtk26ae",
         "mjtk26h2og",
         "mjtk26krnd",
         "mjtk26coko",
+        "mjtk26koh",
         "mjtk26hiwd",
         "mjtk26mrai",
         "mjtk26man",
@@ -33,14 +28,51 @@
         "p-meiji-37",
         "aemjhr2611",
         "baby-cp4",
-        "kantou-14",
-        "oectest3",
-        "oec1278"
+        "kantou-14"
       ];
 
-      const matchB = path.match(/^\/pages\/top\/([a-zA-Z0-9_-]+)$/);
+      // ==========================================
+      // パターンA：/<slug> → https://talk.cp-page.com/<slug>
+      // ==========================================
+      const matchA = path.match(/^\/([a-zA-Z0-9_-]+)$/);
+      if (matchA && patternBSlugs.includes(matchA[1])) {
+        window.location.replace("https://talk.cp-page.com/" + matchA[1] + searchAndHash);
+        return;
+      }
+
+      // ==========================================
+      // パターンB：/campain/pages/top/<slug> → https://talk.cp-page.com/campain/pages/top/<slug>
+      // ==========================================
+      const matchB = path.match(/^\/campain\/pages\/top\/([a-zA-Z0-9_-]+)$/);
       if (matchB && patternBSlugs.includes(matchB[1])) {
         window.location.replace("https://talk.cp-page.com/campain/pages/top/" + matchB[1] + searchAndHash);
+        return;
+      }
+
+      // ==========================================
+      // パターンC：以下のURLは転送せず「404」とだけ表示（HTTPステータスは404のまま）
+      //   /<slug>
+      //   /campain/pages/top/<slug>
+      //   /campain/pages/kiyaku/?cid=<slug>
+      // ==========================================
+      const patternCSlugs = [
+        "nsccp",
+        "chilledcp"
+      ];
+
+      const matchC1 = path.match(/^\/([a-zA-Z0-9_-]+)$/);
+      const matchC2 = path.match(/^\/campain\/pages\/top\/([a-zA-Z0-9_-]+)$/);
+      const cid = new URLSearchParams(window.location.search).get("cid");
+      const isC =
+        (matchC1 && patternCSlugs.includes(matchC1[1])) ||
+        (matchC2 && patternCSlugs.includes(matchC2[1])) ||
+        (path === "/campain/pages/kiyaku" && patternCSlugs.includes(cid));
+
+      if (isC) {
+        document.title = "404";
+        document.addEventListener("DOMContentLoaded", function() {
+          document.body.textContent = "404";
+        });
         return;
       }
 
