@@ -3,13 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <title>Redirecting...</title>
-  <meta http-equiv="refresh" content="0;url=/">
   <script>
-    // 存在しないURLにアクセスされたらルート（トップのindex.html）へ即座に転送
-    window.location.replace("/");
+    (function() {
+      // アクセスされたパスを取得（末尾スラッシュがあれば削除）
+      const path = window.location.pathname.replace(/\/$/, "");
+      const searchAndHash = window.location.search + window.location.hash;
+
+      // ==========================================
+      // パターンA：（空き番：別途追加用）
+      // ==========================================
+      // ここに追加予定のルールを記述します
+
+
+      // ==========================================
+      // パターンB：/pages/top/<slug> → https://talk.cp-page.com/campain/pages/top/<slug>（17パターン）
+      // ==========================================
+      const patternBSlugs = [
+        "mfncp",
+        "meiji-kb03",
+        "mjtk26top",
+        "mjtk26h2og",
+        "mjtk26krnd",
+        "mjtk26coko",
+        "mjtk26hiwd",
+        "mjtk26mrai",
+        "mjtk26man",
+        "mjtk26liki",
+        "mjtk26g",
+        "p-meiji-37",
+        "aemjhr2611",
+        "baby-cp4",
+        "kantou-14",
+        "oectest3",
+        "oec1278"
+      ];
+
+      const matchB = path.match(/^\/pages\/top\/([a-zA-Z0-9_-]+)$/);
+      if (matchB && patternBSlugs.includes(matchB[1])) {
+        window.location.replace("https://talk.cp-page.com/campain/pages/top/" + matchB[1] + searchAndHash);
+        return;
+      }
+
+      // ==========================================
+      // 上記のいずれにも該当しない場合はトップの index.html へ転送
+      // ==========================================
+      window.location.replace("/");
+    })();
   </script>
 </head>
 <body>
-  <p>トップページへ移動しています。切り替わらない場合は<a href="/">こちら</a>をクリックしてください。</p>
+  <p>ページを移動しています。自動的に切り替わらない場合は<a href="/">こちら</a>をクリックしてください。</p>
 </body>
 </html>
