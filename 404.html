@@ -71,6 +71,15 @@
       }
 
       // ==========================================
+      // パターンA・Bの規約ページ：/campain/pages/kiyaku/?cid=<slug> → https://talk.cp-page.com/campain/pages/kiyaku/?cid=<slug>
+      // ==========================================
+      const cid = new URLSearchParams(window.location.search).get("cid");
+      if (path === "/campain/pages/kiyaku" && patternBSlugs.includes(cid)) {
+        window.location.replace("https://talk.cp-page.com/campain/pages/kiyaku/" + searchAndHash);
+        return;
+      }
+
+      // ==========================================
       // パターンC：以下のURLは転送せず「404」とだけ表示（HTTPステータスは404のまま）
       //   /<slug>
       //   /campain/pages/top/<slug>
@@ -83,7 +92,6 @@
 
       const matchC1 = path.match(/^\/([a-zA-Z0-9_-]+)$/);
       const matchC2 = path.match(/^\/campain\/pages\/top\/([a-zA-Z0-9_-]+)$/);
-      const cid = new URLSearchParams(window.location.search).get("cid");
       const isC =
         (matchC1 && patternCSlugs.includes(matchC1[1])) ||
         (matchC2 && patternCSlugs.includes(matchC2[1])) ||
