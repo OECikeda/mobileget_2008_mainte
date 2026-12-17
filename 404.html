@@ -106,6 +106,14 @@
       }
 
       // ==========================================
+      // パターンD（スラグ無し・固定URL）：/campain/mail/KB-sakupan → https://talk.cp-page.com/campain/mail/KB-sakupan
+      // ==========================================
+      if (path === "/campain/mail/KB-sakupan") {
+        window.location.replace("https://talk.cp-page.com/campain/mail/KB-sakupan" + searchAndHash);
+        return;
+      }
+
+      // ==========================================
       // 上記のいずれにも該当しない場合はトップの index.html へ転送
       // ==========================================
       window.location.replace("/");
