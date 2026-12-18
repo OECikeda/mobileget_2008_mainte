@@ -114,6 +114,21 @@
       }
 
       // ==========================================
+      // パターンE：/campain/pages/serialinput/<slug>/... → https://cp-page.com/lp/toyosuisan/maintenance1218/（固定URL）
+      //   ※ <slug> 以降のパスは任意（有無を問わない）
+      // ==========================================
+      const patternESlugs = [
+        "akamido26",
+        "ZUBAAAN26"
+      ];
+
+      const matchE = path.match(/^\/campain\/pages\/serialinput\/([^\/]+)(\/.*)?$/);
+      if (matchE && patternESlugs.includes(matchE[1])) {
+        window.location.replace("https://cp-page.com/lp/toyosuisan/maintenance1218/");
+        return;
+      }
+
+      // ==========================================
       // 上記のいずれにも該当しない場合はトップの index.html へ転送
       // ==========================================
       window.location.replace("/");
