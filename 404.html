@@ -116,17 +116,19 @@
       }
 
       // ==========================================
-      // パターンE：/campain/pages/serialinput/<slug>/... → https://cp-page.com/lp/toyosuisan/maintenance1218/（固定URL）
+      // パターンE：/campain/pages/serialinput/<slug>/... → スラグごとの固定URL
       //   ※ <slug> 以降のパスは任意（有無を問わない）
+      //   E-1：akamido26 → https://cp-page.com/lp/toyosuisan/maintenance1221/
+      //   E-2：ZUBAAAN26 → https://cp-page.com/lp/toyosuisan/maintenance1218/
       // ==========================================
-      const patternESlugs = [
-        "akamido26",
-        "ZUBAAAN26"
-      ];
+      const patternERedirects = {
+        "akamido26": "https://cp-page.com/lp/toyosuisan/maintenance1221/",
+        "ZUBAAAN26": "https://cp-page.com/lp/toyosuisan/maintenance1218/"
+      };
 
       const matchE = path.match(/^\/campain\/pages\/serialinput\/([^\/]+)(\/.*)?$/);
-      if (matchE && patternESlugs.includes(matchE[1])) {
-        window.location.replace("https://cp-page.com/lp/toyosuisan/maintenance1218/");
+      if (matchE && Object.prototype.hasOwnProperty.call(patternERedirects, matchE[1])) {
+        window.location.replace(patternERedirects[matchE[1]]);
         return;
       }
 
