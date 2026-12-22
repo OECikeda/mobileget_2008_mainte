@@ -133,6 +133,28 @@
       }
 
       // ==========================================
+      // パターンF：以下のURL → スラグごとの固定URL
+      //   /<slug>
+      //   /campain/pages/top/<slug>
+      //   /campain/pages/kiyaku/?cid=<slug>
+      //   F-1：coopKanpai → https://cp-page.com/lp/asahi/maintenance_1222/
+      // ==========================================
+      const patternFRedirects = {
+        "coopKanpai": "https://cp-page.com/lp/asahi/maintenance_1222/"
+      };
+
+      const matchF1 = path.match(/^\/([a-zA-Z0-9_-]+)$/);
+      const matchF2 = path.match(/^\/campain\/pages\/top\/([a-zA-Z0-9_-]+)$/);
+      const slugF =
+        (matchF1 && matchF1[1]) ||
+        (matchF2 && matchF2[1]) ||
+        (path === "/campain/pages/kiyaku" ? cid : null);
+      if (slugF && Object.prototype.hasOwnProperty.call(patternFRedirects, slugF)) {
+        window.location.replace(patternFRedirects[slugF]);
+        return;
+      }
+
+      // ==========================================
       // 上記のいずれにも該当しない場合はトップの index.html へ転送
       // ==========================================
       window.location.replace("/");
